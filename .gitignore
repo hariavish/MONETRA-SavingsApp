@@ -1,7 +1,7 @@
 # Dependencies & build artifacts
-**/node_modules/
-**/dist/
-**/out/
+node_modules/
+dist/
+out/
 *.exe
 *.blockmap
 *.AppImage
@@ -17,13 +17,13 @@
 *.sqlite3
 *.monetra-backup.json
 my-savings-backup-*.json
-**/backups/
+backups/
 
 # Intermediate visual review artifacts (curated screenshots live in docs/screenshots/)
-Version 2.0/stage5a-visual-review/
-Version 2.0/redesign-visual-review/
-Version 2.0/release-audit-screenshots/
-Version 2.0/final-visual-review/
+stage5a-visual-review/
+redesign-visual-review/
+release-audit-screenshots/
+final-visual-review/
 
 # Logs, OS & IDE files
 *.log
