@@ -1,0 +1,15 @@
+{
+  "name": "my-savings",
+  "version": "1.0.0",
+  "description": "Private savings tracker in Indian Rupees",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win" },
+  "build": {
+    "appId": "com.rupeevault.app",
+    "productName": "My Savings",
+    "files": ["index.html", "main.js", "icon.ico", "icon.svg"],
+    "win": { "target": "nsis", "icon": "icon.ico" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
+  },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" }
+}
