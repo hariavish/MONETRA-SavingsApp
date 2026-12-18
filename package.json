@@ -1,15 +1,42 @@
 {
-  "name": "my-savings",
-  "version": "1.0.0",
-  "description": "Private savings tracker in Indian Rupees",
-  "main": "main.js",
-  "scripts": { "start": "electron .", "dist": "electron-builder --win" },
-  "build": {
-    "appId": "com.rupeevault.app",
-    "productName": "My Savings",
-    "files": ["index.html", "main.js", "icon.ico", "icon.svg"],
-    "win": { "target": "nsis", "icon": "icon.ico" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
+  "name": "monetra",
+  "version": "2.0.0",
+  "description": "Monetra - Offline-first personal finance desktop application",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
   },
-  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" }
+  "build": {
+    "appId": "com.monetra.app",
+    "productName": "Monetra",
+    "files": [
+      "src/**/*",
+      "icon.ico",
+      "icon.png",
+      "icon.svg"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "26.18.1"
+  },
+  "dependencies": {
+    "chart.js": "4.6.3",
+    "sql.js": "1.17.0",
+    "zod": "4.6.7"
+  },
+  "allowScripts": {
+    "electron@45.8.1": true
+  }
 }

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sapphire">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <title>Monetra</title>
+  <link rel="icon" href="assets/monetra-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+  <div class="app-shell" id="appLayout">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Navigation">
+      <div class="brand-row">
+        <div class="brand-left">
+          <img src="assets/monetra-logo.png" alt="Monetra" class="brand-logo">
+          <div class="brand-title">Monetra</div>
+        </div>
+        <button type="button" class="btn-icon" id="btnToggleSidebar" title="Collapse sidebar" aria-label="Toggle sidebar">☰</button>
+      </div>
+      <nav class="nav-list" id="sidebarNav"></nav>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <h1 id="viewTitle">Home</h1>
+        <div class="topbar-right">
+          <button type="button" class="btn ghost sm hidden" id="btnLockNow">Lock App</button>
+        </div>
+      </header>
+
+      <main class="content" id="mainScroll">
+        <div id="pageContainer" class="page-stack"></div>
+
+        <section class="panel hidden" id="placeholderView">
+          <h2 id="placeholderTitle">View</h2>
+          <p class="desc" id="placeholderDesc">Workspace ready.</p>
+        </section>
+
+        <div id="settingsView" class="page-stack hidden">
+          <section class="panel">
+            <h2>Database &amp; Storage Overview</h2>
+            <div class="status-grid">
+              <div class="status-item"><small>Database Integrity</small><strong id="dbStatus">Checking...</strong></div>
+              <div class="status-item"><small>Application Version</small><strong id="appVersionStatus">Monetra 2.0.0</strong></div>
+              <div class="status-item"><small>User Data Directory</small><strong id="userDataStatus">Checking...</strong></div>
+              <div class="status-item"><small>Accounts / Total Balance</small><strong id="summaryStatus">Checking...</strong></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Profile &amp; Appearance</h2>
+            <p class="desc">Personalize your display name and theme. Preferences are saved locally in SQLite.</p>
+            <div class="toolbar">
+              <input class="inp" id="inpUserName" maxlength="40" placeholder="Your display name">
+              <button type="button" class="btn primary sm" id="btnSaveProfile">Save Name</button>
+            </div>
+            <div class="theme-grid" id="themeGrid"></div>
+          </section>
+
+          <section class="panel" id="securitySection">
+            <h2>Security &amp; PIN Lock</h2>
+            <p class="desc" id="pinStatusText">Checking PIN status...</p>
+            <p class="desc">PINs are hashed with scrypt and a unique random salt. PIN lock restricts application access; it does not encrypt the database file on disk.</p>
+            <div class="btn-row" id="pinControls"></div>
+          </section>
+
+          <section class="two-col" id="backupSection">
+            <div class="panel">
+              <h2>Database Backup &amp; Restore</h2>
+              <p class="desc">Backups include SHA-256 integrity verification, schema version, and atomic write protection. Existing backups are never overwritten silently.</p>
+              <div class="btn-row">
+                <button type="button" class="btn primary" id="btnCreateBackup">Create Backup</button>
+                <button type="button" class="btn ghost" id="btnSelectRestore">Restore Backup</button>
+              </div>
+              <div class="notice hidden" id="backupNotice"></div>
+
+              <div class="preview-box hidden" id="restorePreview">
+                <h3>Restore Preview</h3>
+                <div id="restoreMeta" class="desc"></div>
+                <div class="btn-row">
+                  <button type="button" class="btn danger" id="btnConfirmRestore">Confirm Restore</button>
+                  <button type="button" class="btn ghost" id="btnCancelRestore">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>Version 1 JSON Migration</h2>
+              <p class="desc">Import a Version 1 (<code>my-savings-backup-*.json</code>) export safely. A pre-migration backup is created automatically before any records are written.</p>
+              <div class="btn-row">
+                <button type="button" class="btn primary" id="btnSelectV1">Select Version 1 JSON</button>
+              </div>
+              <div class="notice hidden" id="migrationNotice"></div>
+            </div>
+          </section>
+
+          <section class="panel hidden" id="v1PreviewPanel">
+            <div class="preview-header">
+              <div>
+                <h2>Version 1 Migration Preview</h2>
+                <p class="desc" id="v1SummaryText"></p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn primary" id="btnConfirmV1">Confirm &amp; Import</button>
+                <button type="button" class="btn ghost" id="btnCancelV1">Cancel</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Import</th>
+                    <th>Amount (₹)</th>
+                    <th>Source</th>
+                    <th>Date</th>
+                    <th>Status / Warning</th>
+                  </tr>
+                </thead>
+                <tbody id="v1PreviewBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="modal" id="appModal" aria-labelledby="appModalTitle">
+    <h2 id="appModalTitle">Confirm</h2>
+    <p class="desc" id="appModalBody"></p>
+    <div class="btn-row">
+      <button type="button" class="btn primary" id="appModalOk">Confirm</button>
+      <button type="button" class="btn ghost" id="appModalCancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <div class="toast hidden" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="utils/format.js"></script>
+  <script src="components/Sidebar.js"></script>
+  <script src="components/Toast.js"></script>
+  <script src="components/Modal.js"></script>
+  <script src="components/FormModal.js"></script>
+  <script src="components/TransactionFormModal.js"></script>
+  <script src="components/LockScreen.js"></script>
+  <script src="components/DataTable.js"></script>
+  <script src="pages/HomePage.js"></script>
+  <script src="pages/MySavingsPage.js"></script>
+  <script src="pages/DashboardPage.js"></script>
+  <script src="pages/TransactionsPage.js"></script>
+  <script src="pages/BudgetsPage.js"></script>
+  <script src="pages/GoalsPage.js"></script>
+  <script src="pages/AnalyticsPage.js"></script>
+  <script src="pages/CalendarPage.js"></script>
+  <script src="pages/ReportsPage.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
